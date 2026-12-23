@@ -722,6 +722,8 @@ main.page{padding:calc(var(--nav-h) + var(--s7)) 5% var(--s9);background:#fff;mi
 .hub-card h2{font-size:19px;margin-bottom:10px;font-family:var(--font-body);font-weight:700}
 .hub-card p{font-size:14px;color:var(--gray-500);line-height:1.7}
 .hub-card .more{display:inline-flex;align-items:center;gap:6px;margin-top:var(--s4);font-size:13.5px;font-weight:700;color:var(--purple-bright)}
+.hub-card .mod-stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s4);list-style:none;padding:0}
+.hub-card .mod-stack li{background:var(--purple-pale);color:var(--purple-bright);font-size:11px;font-weight:700;padding:4px 10px;border-radius:var(--r-full);letter-spacing:.3px}
 .rel{max-width:860px;margin:var(--s8) auto 0;padding-top:var(--s6);border-top:1px solid var(--gray-200)}
 .rel h2{font-size:17px;margin-bottom:var(--s4);font-family:var(--font-body);font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--gray-500)}
 .rel ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
