@@ -37,7 +37,7 @@
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header" id="siteHeader">
   <div class="nav-wrap">
-    <a href="/" class="nav-logo" aria-label="Supraflow Solutions — home">
+    <a href="/" class="nav-logo" aria-label="Supraflow Solutions, home">
       <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h11M4 17h16" stroke="#A78BFA" stroke-width="2.6" stroke-linecap="round"/></svg></span>
       <span class="logo-text">Supra<i>flow</i></span>
     </a>
@@ -73,11 +73,11 @@
     <h2>Building the transformation pipeline</h2>
     <p>Configure a Zoho Desk workflow webhook on ticket creation that posts subject and description to a small service endpoint. That service calls an embedding API, receives a dense vector and stores it alongside the ticket ID in a vector index. Keep the call asynchronous so ticket creation never blocks on an external API.</p>
     <h2>Running similarity queries</h2>
-    <p>Compare the new vector against your index using cosine similarity and return the top matches above a tuned threshold. Set the threshold empirically against a labelled sample of your own historical tickets — a value that works for one product's vocabulary will be wrong for another's.</p>
+    <p>Compare the new vector against your index using cosine similarity and return the top matches above a tuned threshold. Set the threshold empirically against a labelled sample of your own historical tickets, a value that works for one product's vocabulary will be wrong for another's.</p>
     <h2>Surfacing results to agents</h2>
     <p>Write matches back into a custom Desk field or render them in a Desk extension panel inside the ticket view. The agent sees the three most semantically similar resolved tickets and the linked knowledge-base article without leaving the screen.</p>
     <h2>Practical cautions</h2>
-    <p>Re-embed your index when you change embedding models — mixing vectors from different models produces meaningless similarity scores. Strip signatures, disclaimers and quoted reply chains before embedding, or every ticket will look similar because every ticket shares the same footer.</p>
+    <p>Re-embed your index when you change embedding models, mixing vectors from different models produces meaningless similarity scores. Strip signatures, disclaimers and quoted reply chains before embedding, or every ticket will look similar because every ticket shares the same footer.</p>
     <h2>Worked example</h2>
     <p>A 50-agent helpdesk running roughly 400 tickets a day indexed about 18 months of closed tickets (around 95,000 records) using a 1536-dimension embedding model. Cosine similarity above 0.84 against the labelled sample returned true duplicates with few false positives; below 0.78 the matches were topically related but not the same issue, so 0.80 to 0.84 became the tuned threshold for surfacing a match to an agent versus staying silent. Re-embedding the full 95,000-ticket index after a model change took under two hours on a single batch job, which is worth budgeting for before switching providers.</p>
     <div class="detail-cta"><h2>Want this on your Desk instance?</h2><p>We have deployed this pipeline in production.</p><a class="btn btn-solid" href="#contact">Talk to us</a></div></article><div class="rel"><h2>More in Blog</h2><ul><li><a href="/blog/multi-tier-manufacturing-apps-zoho-creator/">Architecting Multi-Tier Manufacturing Apps on Zoho Creator</a></li><li><a href="/blog/deluge-map-scripting-salary-engines/">Building Compliant Dynamic Salary Engines Using Deluge Map Scripting</a></li><li><a href="/case-studies/vector-search-zoho-desk/">Case study: this pipeline in production</a></li><li><a href="/services/zoho-desk-implementation/">Zoho Desk implementation service</a></li></ul></div></main><footer class="site-footer">
@@ -85,7 +85,7 @@
     <div class="f-top">
       <div class="f-brand">
         <span class="logo-text">Supra<i>flow</i></span>
-        <p>Supraflow Solutions delivers Zoho, Salesforce and Odoo implementation, AI automation (n8n, Make), custom web &amp; Android development, and SEO from our technical hub in Noida, India — serving clients across India, the UAE, the UK and the US.</p>
+        <p>Supraflow Solutions delivers Zoho, Salesforce and Odoo implementation, AI automation (n8n, Make), custom web &amp; Android development, and SEO from our technical hub in Noida, India, serving clients across India, the UAE, the UK and the US.</p>
         <address>6th Floor, Tower A, I-Thum Tower, Plot No. A-40, Sector 62, Noida, Uttar Pradesh 201309, India<br>
         <a href="tel:+916306115296">+91 6306 115 296</a> · <a href="mailto:hello@supraflowsolutions.com">hello@supraflowsolutions.com</a></address>
       </div>
