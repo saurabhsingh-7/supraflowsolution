@@ -233,7 +233,15 @@ a{color:var(--purple-bright);text-decoration-thickness:1px;text-underline-offset
 .hcard:active{transform:translateY(-1px) scale(.99);transition-duration:.1s}
 .hcard .emo{width:26px;height:26px;flex-shrink:0;color:#D7ECE2;display:inline-flex;align-items:center;justify-content:center}
 .hcard .emo svg{width:100%;height:100%}
-.hcard img{width:96px;max-height:38px;object-fit:contain;flex-shrink:0}
+/* Icon slot normalizes the two iconography systems this row mixes (custom
+   line-icon .emo vs external Zoho vendor-logo <img>) to the same 26px
+   footprint, so all four hero cards align on one left edge instead of the
+   logo cards reading wider/heavier than the icon cards. */
+.hcard .logo-ico{width:26px;height:26px;flex-shrink:0;display:flex;align-items:center;justify-content:flex-start}
+.hcard .logo-ico img{width:auto;max-width:26px;max-height:26px;object-fit:contain}
+@media (hover:hover) and (pointer:fine){
+  .hcard:hover .logo-ico img,.hcard:hover .emo svg{transform:scale(1.08);transition:transform .22s var(--ease)}
+}
 .hcard h3{color:#fff;font-size:15.5px;margin-bottom:3px;font-family:var(--font-body);font-weight:700}
 .hcard p{color:rgba(255,255,255,.62);font-size:12.5px;line-height:1.5}
 .hcard-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
@@ -311,8 +319,8 @@ a{color:var(--purple-bright);text-decoration-thickness:1px;text-underline-offset
 }
 .card:hover{transform:translateY(-5px);box-shadow:var(--sh-lg);border-color:var(--purple-light)}
 .card:active{transform:translateY(-2px) scale(.99);transition-duration:.1s}
-.card .logo-slot{height:46px;display:flex;align-items:center;margin-bottom:var(--s5)}
-.card .logo-slot img{width:auto;max-width:146px;max-height:42px;object-fit:contain}
+.card .logo-slot{height:46px;display:flex;align-items:center;margin-bottom:var(--s5);overflow:hidden}
+.card .logo-slot img{width:auto;max-width:146px;max-height:42px;object-fit:contain;transition:transform .22s var(--ease)}
 .card .emo{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;color:var(--purple-bright);margin-bottom:var(--s4)}
 .card .emo svg{width:100%;height:100%}
 .card h3{font-size:19.5px;margin-bottom:10px}
@@ -336,8 +344,8 @@ a{color:var(--purple-bright);text-decoration-thickness:1px;text-underline-offset
 }
 .cert:hover{transform:translateY(-4px);box-shadow:var(--sh-lg)}
 .cert:active{transform:translateY(-1px) scale(.98);transition-duration:.1s}
-.cert .logo-slot{height:44px;display:flex;align-items:center;justify-content:center;margin-bottom:var(--s4)}
-.cert img{width:auto;max-width:150px;max-height:40px;object-fit:contain}
+.cert .logo-slot{height:44px;display:flex;align-items:center;justify-content:center;margin-bottom:var(--s4);overflow:hidden}
+.cert img{width:auto;max-width:150px;max-height:40px;object-fit:contain;transition:transform .22s var(--ease)}
 .cert p{font-size:13.8px;color:var(--gray-500);font-weight:500;line-height:1.5}
 .cert strong{display:block;color:var(--purple-deep);font-weight:700;margin-top:2px}
 
@@ -427,8 +435,8 @@ a{color:var(--purple-bright);text-decoration-thickness:1px;text-underline-offset
 }
 .train:hover{transform:translateY(-4px);box-shadow:var(--sh-lg);border-color:var(--purple-light)}
 .train:active{transform:translateY(-1px) scale(.98);transition-duration:.1s}
-.train .logo-slot{height:34px;display:flex;align-items:center;margin-bottom:var(--s3)}
-.train img{width:auto;max-width:116px;max-height:32px;object-fit:contain}
+.train .logo-slot{height:34px;display:flex;align-items:center;margin-bottom:var(--s3);overflow:hidden}
+.train img{width:auto;max-width:116px;max-height:32px;object-fit:contain;transition:transform .22s var(--ease)}
 .train h3{font-size:16.5px;margin-bottom:7px;font-family:var(--font-body);font-weight:700}
 .train p{font-size:13.4px;color:var(--gray-500);line-height:1.65}
 
@@ -441,8 +449,11 @@ a{color:var(--purple-bright);text-decoration-thickness:1px;text-underline-offset
 }
 .post:hover{transform:translateY(-5px);box-shadow:var(--sh-lg)}
 .post:active{transform:translateY(-2px) scale(.99);transition-duration:.1s}
-.post .thumb{height:168px;display:grid;place-items:center;padding:36px}
-.post .thumb img{width:auto;max-width:128px;height:46px;object-fit:contain}
+.post .thumb{height:168px;display:grid;place-items:center;padding:36px;overflow:hidden}
+.post .thumb img{width:auto;max-width:128px;height:46px;object-fit:contain;transition:transform .22s var(--ease)}
+@media (hover:hover) and (pointer:fine){
+  .card:hover .logo-slot img,.cert:hover img,.train:hover img,.post:hover .thumb img{transform:scale(1.06)}
+}
 .post .body{padding:24px;flex:1;display:flex;flex-direction:column}
 .post .kicker{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--purple-bright);margin-bottom:10px}
 .post h3{font-size:17px;margin-bottom:10px;line-height:1.38;font-family:var(--font-body);font-weight:700;color:var(--gray-900)}
@@ -614,7 +625,10 @@ a{color:var(--purple-bright);text-decoration-thickness:1px;text-underline-offset
   color:rgba(255,255,255,.5);margin-bottom:var(--s5);font-family:var(--font-body);
 }
 .f-col ul{list-style:none;display:flex;flex-direction:column;gap:11px}
-.f-col a{color:rgba(255,255,255,.72);font-size:13.8px;text-decoration:none;transition:color .18s}
+.f-col a{color:rgba(255,255,255,.72);font-size:13.8px;text-decoration:none;transition:color .18s,transform .18s var(--ease);display:inline-block}
+@media (hover:hover) and (pointer:fine){
+  .f-col a:hover{transform:translateX(3px)}
+}
 .f-col a:hover{color:#fff;text-decoration:underline}
 .f-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--s5)}
 .f-bottom p{font-size:12.8px;color:rgba(255,255,255,.5);line-height:1.6}
@@ -634,20 +648,36 @@ a{color:var(--purple-bright);text-decoration-thickness:1px;text-underline-offset
 
 /* Card/link grids reveal as a group: the grid itself doesn't move, its
    children enter individually with a non-uniform 30-80ms stagger so a
-   row of cards reads as one wave rather than a single block popping in. */
-.grid-2.reveal,.grid-3.reveal,.grid-4.reveal,.hub-grid.reveal{opacity:1;transform:none;transition:none}
-.grid-2.reveal > *,.grid-3.reveal > *,.grid-4.reveal > *,.hub-grid.reveal > *{
+   row of cards reads as one wave rather than a single block popping in.
+   .list-reveal extends the same treatment to plain bullet/numbered lists
+   on article pages (service pain-points, industry solution highlights,
+   case-study platform elements) so those lists get the same group-wave
+   entrance as card grids instead of staying static while everything
+   around them now animates. */
+.grid-2.reveal,.grid-3.reveal,.grid-4.reveal,.hub-grid.reveal,.list-reveal.reveal{opacity:1;transform:none;transition:none}
+.grid-2.reveal > *,.grid-3.reveal > *,.grid-4.reveal > *,.hub-grid.reveal > *,.list-reveal.reveal > *{
   opacity:0;transform:translateY(16px);
   transition:opacity .5s var(--ease),transform .5s var(--ease);
 }
-.grid-2.reveal.in > *,.grid-3.reveal.in > *,.grid-4.reveal.in > *,.hub-grid.reveal.in > *{opacity:1;transform:none}
-.grid-2.reveal.in > *:nth-child(2),.grid-3.reveal.in > *:nth-child(2),.grid-4.reveal.in > *:nth-child(2),.hub-grid.reveal.in > *:nth-child(2){transition-delay:45ms}
-.grid-2.reveal.in > *:nth-child(3),.grid-3.reveal.in > *:nth-child(3),.grid-4.reveal.in > *:nth-child(3),.hub-grid.reveal.in > *:nth-child(3){transition-delay:80ms}
-.grid-2.reveal.in > *:nth-child(4),.grid-3.reveal.in > *:nth-child(4),.grid-4.reveal.in > *:nth-child(4),.hub-grid.reveal.in > *:nth-child(4){transition-delay:110ms}
-.grid-2.reveal.in > *:nth-child(5),.grid-3.reveal.in > *:nth-child(5),.grid-4.reveal.in > *:nth-child(5),.hub-grid.reveal.in > *:nth-child(5){transition-delay:135ms}
-.grid-2.reveal.in > *:nth-child(n+6),.grid-3.reveal.in > *:nth-child(n+6),.grid-4.reveal.in > *:nth-child(n+6),.hub-grid.reveal.in > *:nth-child(n+6){transition-delay:155ms}
+.grid-2.reveal.in > *,.grid-3.reveal.in > *,.grid-4.reveal.in > *,.hub-grid.reveal.in > *,.list-reveal.reveal.in > *{opacity:1;transform:none}
+.grid-2.reveal.in > *:nth-child(2),.grid-3.reveal.in > *:nth-child(2),.grid-4.reveal.in > *:nth-child(2),.hub-grid.reveal.in > *:nth-child(2),.list-reveal.reveal.in > *:nth-child(2){transition-delay:45ms}
+.grid-2.reveal.in > *:nth-child(3),.grid-3.reveal.in > *:nth-child(3),.grid-4.reveal.in > *:nth-child(3),.hub-grid.reveal.in > *:nth-child(3),.list-reveal.reveal.in > *:nth-child(3){transition-delay:80ms}
+.grid-2.reveal.in > *:nth-child(4),.grid-3.reveal.in > *:nth-child(4),.grid-4.reveal.in > *:nth-child(4),.hub-grid.reveal.in > *:nth-child(4),.list-reveal.reveal.in > *:nth-child(4){transition-delay:110ms}
+.grid-2.reveal.in > *:nth-child(5),.grid-3.reveal.in > *:nth-child(5),.grid-4.reveal.in > *:nth-child(5),.hub-grid.reveal.in > *:nth-child(5),.list-reveal.reveal.in > *:nth-child(5){transition-delay:135ms}
+.grid-2.reveal.in > *:nth-child(n+6),.grid-3.reveal.in > *:nth-child(n+6),.grid-4.reveal.in > *:nth-child(n+6),.hub-grid.reveal.in > *:nth-child(n+6),.list-reveal.reveal.in > *:nth-child(n+6){transition-delay:155ms}
 @media (prefers-reduced-motion:reduce){
-  .grid-2.reveal > *,.grid-3.reveal > *,.grid-4.reveal > *,.hub-grid.reveal > *{opacity:1;transform:none}
+  .grid-2.reveal > *,.grid-3.reveal > *,.grid-4.reveal > *,.hub-grid.reveal > *,.list-reveal.reveal > *{opacity:1;transform:none}
+}
+
+/* ── ARTICLE/DETAIL PAGE HEAD ENTRANCE ──
+   Every service/industry/blog/case-study/resource/training page shares the
+   same `.detail` shell (ol.crumbs -> h1 -> p.meta). One shared rule gives
+   all ~45 of those templates the same load-in the homepage hero already
+   has, reusing the existing heroIn keyframe rather than forking a new one. */
+@media (prefers-reduced-motion:no-preference){
+  .detail > .crumbs,.detail > h1,.detail > .meta{animation:heroIn .5s var(--ease) both}
+  .detail > h1{animation-delay:.05s}
+  .detail > .meta{animation-delay:.1s}
 }
 
 /* ═══════════════ BACK TO TOP ═══════════════ */
