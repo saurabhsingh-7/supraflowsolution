@@ -21,7 +21,6 @@
   --maxw:1200px;
   --font-body:'Figtree',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
   --font-head:'EB Garamond',Georgia,'Times New Roman',serif;
-  --font-mono:'JetBrains Mono','SF Mono',Consolas,monospace;
 }
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -735,25 +734,4 @@ main.page{padding:calc(var(--nav-h) + var(--s7)) 5% var(--s9);background:#fff;mi
 }
 @media (max-width:640px){
   #to-top{right:16px; bottom:78px; width:42px; height:42px;}
-}
-
-/* ═══════════════ HONEST BY DESIGN PANEL ═══════════════ */
-.honest-panel{
-  background:var(--purple-deep); border-radius:var(--r-xl); padding:var(--s7) var(--s7);
-  box-shadow:var(--sh-xl);
-}
-.honest-label{
-  font-family:var(--font-mono); font-size:13px; color:var(--accent);
-  letter-spacing:.3px; margin-bottom:var(--s4);
-}
-.honest-panel h2{margin-bottom:var(--s6); max-width:640px;}
-.honest-code{
-  font-family:var(--font-mono); font-size:14px; line-height:1.85; color:var(--white);
-  background:rgba(0,0,0,.18); border-radius:var(--r-md); padding:var(--s6);
-  overflow-x:auto; white-space:pre-wrap;
-}
-.honest-code .c{color:var(--accent); opacity:.85;}
-@media (max-width:640px){
-  .honest-panel{padding:var(--s6) var(--s5);}
-  .honest-code{font-size:12.5px; padding:var(--s5);}
 }
