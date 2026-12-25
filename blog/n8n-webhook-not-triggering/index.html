@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>n8n Webhook Not Triggering: Causes and Fixes</title>
+<meta name="description" content="n8n webhook not firing? Common causes: test URL vs production URL, workflow not activated, path or method conflicts, auth blocking the request, and reverse proxy misconfiguration.">
+<link rel="canonical" href="https://www.supraflowsolutions.com/blog/n8n-webhook-not-triggering/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#034F46">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Supraflow Solutions">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="n8n Webhook Not Triggering: Causes and Fixes">
+<meta property="og:description" content="n8n webhook not firing? Common causes: test URL vs production URL, workflow not activated, path or method conflicts, auth blocking the request, and reverse proxy misconfiguration.">
+<meta property="og:url" content="https://www.supraflowsolutions.com/blog/n8n-webhook-not-triggering/">
+<meta property="og:image" content="https://www.supraflowsolutions.com/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="n8n Webhook Not Triggering: Causes and Fixes">
+<meta name="twitter:description" content="n8n webhook not firing? Common causes: test URL vs production URL, workflow not activated, path or method conflicts, auth blocking the request, and reverse proxy misconfiguration.">
+<meta name="twitter:image" content="https://www.supraflowsolutions.com/assets/og-cover.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23034F46'/%3E%3Cpath d='M20 22h24M20 32h18M20 42h24' stroke='%23FFFFEB' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "n8n Webhook Not Triggering: Causes and Fixes", "description": "n8n webhook not firing? The 9 most common causes, from mixing up the Test and Production URL to a reverse proxy stripping the webhook path, each with the specific fix.", "url": "https://www.supraflowsolutions.com/blog/n8n-webhook-not-triggering/", "publisher": {"@type": "Organization", "name": "Supraflow Solutions", "url": "https://www.supraflowsolutions.com/", "logo": "https://www.supraflowsolutions.com/assets/logo.png"}, "author": {"@type": "Organization", "name": "Supraflow Solutions"}, "datePublished": "2026-12-25", "dateModified": "2026-12-25", "image": "https://www.supraflowsolutions.com/assets/og-cover.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.supraflowsolutions.com/blog/n8n-webhook-not-triggering/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is my n8n webhook not triggering?", "acceptedAnswer": {"@type": "Answer", "text": "The most common cause by far is using the Test URL after its listening window closed, or sending to a workflow that has not been toggled Active. The Test URL only listens for a short window after you click Test workflow and accepts one request; the Production URL requires the whole workflow to be switched to Active, not just saved."}}, {"@type": "Question", "name": "Does n8n retry a webhook that fails?", "acceptedAnswer": {"@type": "Answer", "text": "No. If an execution fails or n8n is down when the request arrives, the event is not automatically retried unless the sender itself retries. A failed execution strands that event permanently."}}, {"@type": "Question", "name": "Why does my n8n webhook work when tested manually but not from the real sender?", "acceptedAnswer": {"@type": "Answer", "text": "This is almost always an HTTP method or path mismatch, or a self-hosted reverse proxy stripping part of the path before it reaches n8n. Compare the exact method and path the sender uses against what the Webhook node expects, and check proxy logs if self-hosted."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.supraflowsolutions.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.supraflowsolutions.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "n8n Webhook Not Triggering: Causes and Fixes", "item": "https://www.supraflowsolutions.com/blog/n8n-webhook-not-triggering/"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header" id="siteHeader">
+  <div class="nav-wrap">
+    <a href="/" class="nav-logo" aria-label="Supraflow Solutions, home">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h11M4 17h16" stroke="#FFFFEB" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+      <span class="logo-text">Supra<i>flow</i> Solutions</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="/#about">About</a></li>
+        <li><a class="nav-link" href="/services/">Services</a></li>
+        <li><a class="nav-link" href="/case-studies/">Case Studies</a></li>
+        <li><a class="nav-link" href="/industries/">Industries</a></li>
+        <li><a class="nav-link" href="/blog/" aria-current="page">Blog</a></li>
+        <li><a class="nav-link" href="/resources/">Pricing</a></li>
+        <li><a class="nav-link nav-cta" href="/#contact">Get a Free Audit</a></li>
+      </ul>
+    </nav>
+    <button class="hamburger" id="burger" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobileNav" data-open="false" aria-label="Mobile">
+  <a href="/#about">About</a>
+  <a href="/services/">Services</a>
+  <a href="/case-studies/">Case Studies</a>
+  <a href="/industries/">Industries</a>
+  <a href="/training/">Training</a>
+  <a href="/blog/">Blog</a>
+  <a href="/resources/">Pricing Guides</a>
+  <a href="/#faq">FAQ</a>
+  <a href="/#contact" class="m-cta">Get a Free Audit</a>
+</nav>
+<main class="page" id="main"><article class="detail"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li>n8n Webhook Not Triggering: Causes and Fixes</li></ol><h1>n8n Webhook Not Triggering: Causes and Fixes</h1><p class="meta">Published <time datetime="2026-12-25">25 December 2026</time> &middot; Supraflow Engineering Team &middot; 9 min read</p><p>If your webhook returns nothing, a 404, or runs in the editor but not in production, the cause is almost always one of a short, well-known list rather than a platform bug. The single most common reason: you are calling the Test URL, which only listens for a short window after you click &quot;Test workflow&quot; and expires after one request, instead of the Production URL, which requires the whole workflow toggled to Active. Work through the list below in order before touching any node logic.</p><h2>1. Test URL versus Production URL</h2><p>Every n8n webhook node generates two different URLs: a Test URL (ending in <code>/webhook-test/</code>) that only listens while you are actively watching the editor with &quot;Listen for test event&quot; engaged, and a Production URL (<code>/webhook/</code>) that only works once the workflow is switched Active with the toggle in the top right, not merely saved. Pointing a real integration at the Test URL is the single most common cause of a webhook that worked once during setup and then stopped.</p><h2>2. The workflow is not Active</h2><p>Saving a workflow does not activate it. The Production URL returns 404 for any workflow that is not toggled Active, even if it ran correctly in the editor five minutes earlier. Check the toggle first, every time.</p><h2>3. Path or method conflict</h2><p>Two different workflows cannot register the same path and HTTP method combination at the same time. If a workflow was duplicated to test a change and both versions are active, the newer one may silently fail to register, or requests may route to whichever copy n8n bound first.</p><h2>4. Wrong HTTP method</h2><p>A Webhook node configured for POST will return 404 or 405 to a GET request and the reverse. This is easy to miss after copying a webhook URL into a third-party tool that defaults to GET.</p><h2>5. Authentication rejecting the request before it is logged</h2><p>If Basic Auth, Header Auth or JWT auth is enabled on the Webhook node, a request without matching credentials is rejected with 401 or 403 before an execution is even created, so it never shows up in the executions list, which makes it look like the webhook received nothing at all.</p><h2>6. Raw Body is off and signature verification fails</h2><p>Providers that sign their payloads, such as Stripe, GitHub or the WhatsApp Business API, need the Raw Body option enabled on the Webhook node so the HMAC can be computed against the exact bytes received. If Raw Body is off, n8n has already parsed and re-serialized the body, the signature never matches, and the sender retry logic may eventually stop trying.</p><h2>7. A failed execution strands the event</h2><p>n8n does not automatically retry an incoming webhook that fails partway through. If a downstream node errors, for example an expired credential or a timeout calling an external API, that specific event is gone unless the original sender retries on its own. Check the Executions list filtered to Error before assuming nothing arrived.</p><h2>8. Self-hosted reverse proxy stripping the path or terminating early</h2><p>On a self-hosted instance behind Nginx, Caddy or Traefik, a proxy rule that rewrites or strips a path prefix, for example stripping <code>/webhook</code> before forwarding, means the request reaches n8n with the wrong path and gets a 404 that looks identical to a workflow configuration problem. Queue mode, which runs separate main and worker processes with Redis, adds a second failure mode: the main process accepts the webhook but a worker actually executes it, so if no worker is running, requests are accepted and silently never processed.</p><h2>9. A filter or IF node drops the execution after it technically ran</h2><p>Less common, but worth ruling out last: the execution exists in the Executions list and shows as successful, but a Filter or IF node earlier in the chain evaluated false and stopped the branch. This looks identical to nothing happened from the outside, but the fix is in the workflow logic, not the webhook configuration.</p>
+<h2>A worked example combining two of these</h2><p>A client order-confirmation workflow worked in every manual test but never fired for real orders from their Shopify store. The Test URL had been used during setup and never swapped for the Production URL in the Shopify webhook settings (cause 1), and separately the workflow Active toggle had been switched off during an unrelated edit the week before and never switched back on (cause 2). Fixing only the URL made no difference until the Active toggle was also checked, because an inactive workflow returns the same generic 404 regardless of which URL is called, which made it look like the URL fix alone should have worked when it had not.</p><h2>A faster way to debug it next time</h2><p>Before changing any node, send a test request with curl directly at the Production URL and read the raw HTTP status code. A 404 means registration, meaning Test versus Production, the Active toggle, or a path and method mismatch. A 401 or 403 means authentication. A 413 means payload size. No response at all means the request never reached n8n, which points at DNS, firewall or reverse proxy rather than the workflow itself. Matching the status code to this list turns a guessing exercise into a direct lookup.</p><div class="detail-cta"><h2>Automation not firing reliably?</h2><p>We audit and rebuild n8n and Make scenarios so they fail loudly instead of silently.</p><a class="btn btn-solid" href="/#contact">Get a free audit</a></div></article><div class="rel reveal"><h2>More in Blog</h2><ul><li><a href="/blog/zoho-crm-workflow-rule-not-triggering/">Zoho CRM Workflow Rule Not Triggering</a></li><li><a href="/blog/zoho-deluge-hardcoded-values-automation-breaks/">Why Zoho Automations Quietly Break When the Business Scales</a></li><li><a href="/services/ai-automation-workflow-integration/">Our AI automation (n8n / Make) service</a></li><li><a href="/resources/ai-automation-n8n-make-cost-india/">AI automation implementation cost guide</a></li></ul></div></main>
+<footer class="site-footer">
+  <div class="f-inner">
+    <div class="f-top">
+      <div class="f-brand">
+        <span class="logo-text">Supra<i>flow</i> Solutions</span>
+        <p>Supraflow Solutions delivers Zoho, Salesforce and Odoo implementation, AI automation (n8n, Make), custom web &amp; Android development, and SEO from our technical hub in Noida, India, serving clients across India, the UAE, the UK and the US.</p>
+        <address>6th Floor, Tower A, I-Thum Tower, Plot No. A-40, Sector 62, Noida, Uttar Pradesh 201309, India<br>
+        <a href="tel:+916****5296">+91 6306 115 296</a> &middot; <a href="mailto:hello@supraflowsolutions.com">hello@supraflowsolutions.com</a></address>
+      </div>
+      <nav class="f-col" aria-labelledby="f-s"><h2 id="f-s">Services</h2><ul>
+        <li><a href="/services/zoho-crm-implementation/">Zoho CRM Implementation</a></li>
+        <li><a href="/services/salesforce-implementation/">Salesforce Implementation</a></li>
+        <li><a href="/services/odoo-erp-implementation/">Odoo ERP Implementation</a></li>
+        <li><a href="/services/ai-automation-workflow-integration/">AI Automation (n8n / Make)</a></li>
+        <li><a href="/services/custom-web-app-development/">Custom Web App Development</a></li>
+        <li><a href="/services/android-app-development/">Android App Development</a></li>
+        <li><a href="/services/seo-services/">SEO Services</a></li>
+        <li><a href="/services/">View all services</a></li>
+      </ul></nav>
+      <nav class="f-col" aria-labelledby="f-c"><h2 id="f-c">Case Studies</h2><ul>
+        <li><a href="/case-studies/custom-payroll-engine/">Custom Payroll Engine</a></li>
+        <li><a href="/case-studies/manufacturing-operations-app/">Manufacturing Operations App</a></li>
+        <li><a href="/case-studies/ai-eprocurement-engine/">AI E-Procurement Engine</a></li>
+        <li><a href="/case-studies/vector-search-zoho-desk/">Vector Search for Zoho Desk</a></li>
+        <li><a href="/case-studies/ai-voice-lead-agent/">AI Voice Lead Agent</a></li>
+      </ul></nav>
+      <nav class="f-col" aria-labelledby="f-r"><h2 id="f-r">Company</h2><ul>
+        <li><a href="/#about">About Us</a></li>
+        <li><a href="/industries/">Industries</a></li>
+        <li><a href="/training/">Training</a></li>
+        <li><a href="/blog/">Engineering Blog</a></li>
+        <li><a href="/resources/">Pricing Guides</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bottom">
+      <p>&copy; <span id="yr">2026</span> Supraflow Solutions. All rights reserved. &middot; Tower A, I-Thum, Sector 62, Noida, UP 201309 &middot; GSTIN: 09DWBPS1157N1ZZ<br>
+      Zoho, Salesforce and Odoo are trademarks of their respective owners. Supraflow Solutions is an independent consultancy.</p>
+      <ul class="socials">
+        <li><a href="https://www.linkedin.com/company/supraflow-solutions" aria-label="LinkedIn" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05a4.2 4.2 0 0 1 3.78-2.08c4.04 0 4.79 2.66 4.79 6.12V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.84 0-2.12 1.43-2.12 2.9V21h-4V9Z"/></svg></a></li>
+        <li><a href="mailto:hello@supraflowsolutions.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.3-.5 7.7 6 7.7-6H4.3Z"/></svg></a></li>
+        <li><a href="tel:+916****5296" aria-label="Phone"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1l-2.2 2.2Z"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<button id="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 16V4m0 0L4.5 9.5M10 4l5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><script src="/assets/app.js" defer></script></body></html>
