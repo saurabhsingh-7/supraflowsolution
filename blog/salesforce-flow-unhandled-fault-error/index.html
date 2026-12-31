@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salesforce Flow Unhandled Fault Error: Causes and Fixes</title>
+<meta name="description" content="Salesforce flow throwing An unhandled fault has occurred in this flow? Common causes: field-level security, validation rules, missing required fields and governor limits.">
+<link rel="canonical" href="https://www.supraflowsolutions.com/blog/salesforce-flow-unhandled-fault-error/">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#034F46">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Supraflow Solutions">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Salesforce Flow Unhandled Fault Error: Causes and Fixes">
+<meta property="og:description" content="Salesforce flow throwing An unhandled fault has occurred in this flow? Common causes: field-level security, validation rules, missing required fields and governor limits.">
+<meta property="og:url" content="https://www.supraflowsolutions.com/blog/salesforce-flow-unhandled-fault-error/">
+<meta property="og:image" content="https://www.supraflowsolutions.com/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Salesforce Flow Unhandled Fault Error: Causes and Fixes">
+<meta name="twitter:description" content="Salesforce flow throwing An unhandled fault has occurred in this flow? Common causes: field-level security, validation rules, missing required fields and governor limits.">
+<meta name="twitter:image" content="https://www.supraflowsolutions.com/assets/og-cover.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap"></noscript>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 64 64&quot;%3E%3Crect width=&quot;64&quot; height=&quot;64&quot; rx=&quot;14&quot; fill=&quot;%23034F46&quot;/%3E%3Cpath d=&quot;M20 22h24M20 32h18M20 42h24&quot; stroke=&quot;%23FFFFEB&quot; stroke-width=&quot;6&quot; stroke-linecap=&quot;round&quot;/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Salesforce Flow Unhandled Fault Error: Causes and Fixes", "description": "Salesforce flow throwing an unhandled fault error? The 8 most common root causes: field-level security, validation rules, missing required fields, record locking, duplicate rules, governor limits, Apex action exceptions and bad input mapping, each with a direct fix.", "url": "https://www.supraflowsolutions.com/blog/salesforce-flow-unhandled-fault-error/", "publisher": {"@type": "Organization", "name": "Supraflow Solutions", "url": "https://www.supraflowsolutions.com/", "logo": "https://www.supraflowsolutions.com/assets/logo.png"}, "author": {"@type": "Organization", "name": "Supraflow Solutions"}, "datePublished": "2027-01-01", "dateModified": "2027-01-01", "image": "https://www.supraflowsolutions.com/assets/og-cover.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.supraflowsolutions.com/blog/salesforce-flow-unhandled-fault-error/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does An unhandled fault has occurred in this flow actually mean in Salesforce?", "acceptedAnswer": {"@type": "Answer", "text": "It means an element inside the flow (a Create, Update, Delete or Action element) threw an error and the flow had no fault path wired to catch it, so Salesforce shows a generic message instead of the real cause. The fix is almost always to add a fault connector to the failing element so the actual error text becomes visible."}}, {"@type": "Question", "name": "Why does a flow work for one user but throw an unhandled fault for another?", "acceptedAnswer": {"@type": "Answer", "text": "This is the single most common pattern and usually means field-level security or object permissions: the flow runs in the context of the user who triggers it (unless explicitly set to run in system context), so a profile without edit access to a referenced field will fault even though an admin testing the same flow never sees the problem."}}, {"@type": "Question", "name": "Can governor limits cause an unhandled fault error in a flow?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A flow inside a loop that performs a database operation per iteration, or a record-triggered flow that fires recursively through other automation, can hit SOQL query or DML row limits for the transaction and fault with no indication that limits were the cause unless debug logs are checked."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.supraflowsolutions.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.supraflowsolutions.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Salesforce Flow Unhandled Fault Error: Causes and Fixes", "item": "https://www.supraflowsolutions.com/blog/salesforce-flow-unhandled-fault-error/"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header" id="siteHeader">
+  <div class="nav-wrap">
+    <a href="/" class="nav-logo" aria-label="Supraflow Solutions, home">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h11M4 17h16" stroke="#FFFFEB" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+      <span class="logo-text">Supra<i>flow</i> Solutions</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="/#about">About</a></li>
+        <li><a class="nav-link" href="/services/">Services</a></li>
+        <li><a class="nav-link" href="/case-studies/">Case Studies</a></li>
+        <li><a class="nav-link" href="/industries/">Industries</a></li>
+        <li><a class="nav-link" href="/blog/" aria-current="page">Blog</a></li>
+        <li><a class="nav-link" href="/resources/">Pricing</a></li>
+        <li><a class="nav-link nav-cta" href="/#contact">Get a Free Audit</a></li>
+      </ul>
+    </nav>
+    <button class="hamburger" id="burger" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open navigation menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobileNav" data-open="false" aria-label="Mobile">
+  <a href="/#about">About</a>
+  <a href="/services/">Services</a>
+  <a href="/case-studies/">Case Studies</a>
+  <a href="/industries/">Industries</a>
+  <a href="/training/">Training</a>
+  <a href="/blog/">Blog</a>
+  <a href="/resources/">Pricing Guides</a>
+  <a href="/#faq">FAQ</a>
+  <a href="/#contact" class="m-cta">Get a Free Audit</a>
+</nav><main class="page" id="main"><article class="detail"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li><li>Salesforce Flow Unhandled Fault Error: Causes and Fixes</li></ol><h1>Salesforce Flow Unhandled Fault Error: Causes and Fixes</h1><p class="meta">Published <time datetime="2027-01-01">1 January 2027</time> - Supraflow Engineering Team - 7 min read</p>
+<p>An unhandled fault has occurred in this flow means a Create, Update, Delete or Action element inside the flow threw an error with no fault path to catch it. The eight causes below cover almost every real occurrence: field-level security, validation rules, missing required fields, record locking, duplicate rules, governor limits, Apex action exceptions and bad input mapping. Work through them in order before assuming it is a platform bug.</p><h2>1. Field-level security blocking the running user</h2><p>The flow runs in the context of the user who triggers it unless it is explicitly set to System Context. If the profile or permission set assigned to that user does not have edit access to a field the flow writes, or read access to a field it queries, the element faults. This is the most common cause by a wide margin, and the tell is that an admin testing the same flow never reproduces it while a regular sales rep does.</p><h2>2. A validation rule on the target object rejects the value</h2><p>If the flow sets a field to a value that a validation rule on that object blocks, Salesforce throws the fault at the Create or Update element, not at the validation rule itself. Check Setup &gt; Object Manager &gt; the target object &gt; Validation Rules for anything referencing the fields the flow touches, including rules added after the flow was originally built and tested.</p><h2>3. A required field was never set</h2><p>Any Create or Update element that leaves a required field null or blank faults immediately. This is easy to miss when the flow was built against a sandbox where a field was not yet marked required, or when a new required field was added to the object after the flow went live.</p><h2>4. The record is locked by another process</h2><p>A record currently being updated by another transaction, a pending approval process, or a batch job holding a row lock will cause the Update element in a flow to fault with a row-lock error that reads the same as any other unhandled fault on the surface. This shows up as intermittent failures under load rather than a consistent reproduction.</p><h2>5. A duplicate rule blocks the Create element</h2><p>If a duplicate management rule is set to Block rather than Alert, a flow trying to create a record that matches an existing one faults instead of silently succeeding. This is a deliberate guardrail doing its job, but it reads identically to any other unhandled fault unless the fault message is actually surfaced.</p><h2>6. Governor limits inside a loop</h2><p>A flow that performs a Create, Update or Get Records element inside a loop, once per iteration, can hit SOQL query limits or DML statement limits for the transaction on a large enough input. Record-triggered flows that cascade into other automation compound this. The fix is almost always to move the database operation outside the loop and batch it with a collection variable.</p>
+<h2>7. An Apex action throws an uncaught exception</h2><p>A custom Invocable Apex action called from the flow can throw its own exception, which surfaces to the flow as an unhandled fault with no detail unless the Apex method itself builds a structured error response. Picklist values passed into Apex are a frequent trigger here: they arrive as the generic Object type and need an explicit String.valueOf() conversion before use in a string comparison, or the action throws a type-cast exception.</p><h2>8. The input mapping to a subflow or action does not match what it expects</h2><p>A missing or mismatched input variable to an Action element, such as a required ID field left null or a currency name that does not match an active value, faults at the action boundary. This is common after copying a flow between orgs where reference data (record types, currencies, program names) differs.</p><h2>A worked example combining two of these</h2><p>A record-triggered flow on Opportunity was faulting for exactly one sales team after a quarterly role restructure. The flow updated a custom Forecast_Category_Detail field on Update, and had run cleanly for over a year. The cause turned out to be two items stacking together: the restructure had moved that team into a new permission set that had field-level security on the custom field set to Read Only (cause 1), and separately a validation rule had been added the same week requiring Close_Date to be set whenever that field changed (cause 2). Fixing the field-level security alone stopped the fault for records that already had a close date, but new opportunities created without one still faulted until the bypass condition on the validation rule was added for records still in the Qualification stage.</p><h2>A faster way to debug it next time</h2><p>Add a Fault connector from the suspect element to a temporary Screen element that displays {!$Flow.FaultMessage}, or check Setup &gt; Debug Logs for the running user and search the log for EXCEPTION_THROWN or FLOW_ELEMENT_FAULT. Either approach turns a guessing exercise into reading the exact error text Salesforce already generated, which almost always names the field, rule or limit involved directly.</p><div class="detail-cta"><h2>Flow faulting in production and the cause is not obvious?</h2><p>We will trace the execution and permission chain behind the fault.</p><a class="btn btn-solid" href="/#contact">Get a free audit</a></div></article><div class="rel reveal"><h2>More in Blog</h2><ul><li><a href="/blog/zoho-crm-workflow-rule-not-triggering/">Zoho CRM workflow rule not triggering</a></li><li><a href="/blog/n8n-webhook-not-triggering/">n8n webhook not triggering</a></li><li><a href="/services/salesforce-implementation/">Our Salesforce implementation service</a></li><li><a href="/resources/salesforce-implementation-cost-india/">Salesforce implementation cost guide</a></li></ul></div></main>
+<footer class="site-footer">
+  <div class="f-inner">
+    <div class="f-top">
+      <div class="f-brand">
+        <span class="logo-text">Supra<i>flow</i> Solutions</span>
+        <p>Supraflow Solutions delivers Zoho, Salesforce and Odoo implementation, AI automation (n8n, Make), custom web &amp; Android development, and SEO from our technical hub in Noida, India, serving clients across India, the UAE, the UK and the US.</p>
+        <address>6th Floor, Tower A, I-Thum Tower, Plot No. A-40, Sector 62, Noida, Uttar Pradesh 201309, India<br>
+        <a href="tel:+916****5296">+91 6306 115 296</a> - <a href="mailto:hello@supraflowsolutions.com">hello@supraflowsolutions.com</a></address>
+      </div>
+      <nav class="f-col" aria-labelledby="f-s"><h2 id="f-s">Services</h2><ul>
+        <li><a href="/services/zoho-crm-implementation/">Zoho CRM Implementation</a></li>
+        <li><a href="/services/zoho-inventory-management/">Zoho Inventory Management</a></li>
+        <li><a href="/services/salesforce-implementation/">Salesforce Implementation</a></li>
+        <li><a href="/services/odoo-erp-implementation/">Odoo ERP Implementation</a></li>
+        <li><a href="/services/ai-automation-workflow-integration/">AI Automation (n8n / Make)</a></li>
+        <li><a href="/services/custom-web-app-development/">Custom Web App Development</a></li>
+        <li><a href="/services/android-app-development/">Android App Development</a></li>
+        <li><a href="/services/seo-services/">SEO Services</a></li>
+        <li><a href="/services/">View all services</a></li>
+      </ul></nav>
+      <nav class="f-col" aria-labelledby="f-c"><h2 id="f-c">Case Studies</h2><ul>
+        <li><a href="/case-studies/custom-payroll-engine/">Custom Payroll Engine</a></li>
+        <li><a href="/case-studies/manufacturing-operations-app/">Manufacturing Operations App</a></li>
+        <li><a href="/case-studies/ai-eprocurement-engine/">AI E-Procurement Engine</a></li>
+        <li><a href="/case-studies/vector-search-zoho-desk/">Vector Search for Zoho Desk</a></li>
+        <li><a href="/case-studies/ai-voice-lead-agent/">AI Voice Lead Agent</a></li>
+      </ul></nav>
+      <nav class="f-col" aria-labelledby="f-r"><h2 id="f-r">Company</h2><ul>
+        <li><a href="/#about">About Us</a></li>
+        <li><a href="/industries/">Industries</a></li>
+        <li><a href="/training/">Training</a></li>
+        <li><a href="/blog/">Engineering Blog</a></li>
+        <li><a href="/resources/">Pricing Guides</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul></nav>
+    </div>
+    <div class="f-bottom">
+      <p>(c) <span id="yr">2026</span> Supraflow Solutions. All rights reserved. - Tower A, I-Thum, Sector 62, Noida, UP 201309 - GSTIN: 09DWBPS1157N1ZZ<br>
+      Zoho, Salesforce and Odoo are trademarks of their respective owners. Supraflow Solutions is an independent consultancy.</p>
+      <ul class="socials">
+        <li><a href="https://www.linkedin.com/company/supraflow-solutions" aria-label="LinkedIn" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05a4.2 4.2 0 0 1 3.78-2.08c4.04 0 4.79 2.66 4.79 6.12V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.84 0-2.12 1.43-2.12 2.9V21h-4V9Z"/></svg></a></li>
+        <li><a href="mailto:hello@supraflowsolutions.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.3-.5 7.7 6 7.7-6H4.3Z"/></svg></a></li>
+        <li><a href="tel:+916****5296" aria-label="Phone"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1l-2.2 2.2Z"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<button id="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 16V4m0 0L4.5 9.5M10 4l5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><script src="/assets/app.js" defer></script></body></html>
